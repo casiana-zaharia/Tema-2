@@ -1,0 +1,148 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1b1e3c, #0b0d1c);
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* BTC BOX */
+.btc-box {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #f7931a, #ffae42);
+  padding: 14px 18px;
+  border-radius: 16px;
+  color: #000;
+  font-weight: bold;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.btc-title {
+  font-size: 12px;
+}
+
+/* TOGGLE */
+.toggle-controls {
+  position: fixed;
+  top: 90px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  background: #ff9f1c;
+  z-index: 10;
+}
+
+/* CONTROLS */
+.controls-panel {
+  position: fixed;
+  top: 150px;
+  right: 30px;
+  width: 240px;
+  background: rgba(20, 22, 40, 0.85);
+  backdrop-filter: blur(14px);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  transition: 0.4s;
+}
+
+.controls-panel.hidden {
+  transform: translateX(300px);
+  opacity: 0;
+}
+
+.controls-panel ul {
+  list-style: none;
+  padding: 0;
+}
+
+.controls-panel li {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+/* MAIN CARD */
+.card {
+  display: grid;
+  grid-template-columns: 260px 1fr 260px;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 120px auto;
+  padding: 24px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 30px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+}
+
+.image-area img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.info h1 {
+  margin-top: 0;
+}
+
+.info ul {
+  padding-left: 18px;
+}
+
+.wallet {
+  background: rgba(255,255,255,0.06);
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.wallet .usd {
+  color: #00ff99;
+  font-size: 20px;
+}
+
+.wallet button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #000;
+  font-weight: bold;
+}
+
+.click-hero {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+
+  animation: pop 1.2s ease forwards;
+}
+
+@keyframes pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 0;
+  }
+}
