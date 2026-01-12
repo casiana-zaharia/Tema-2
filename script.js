@@ -124,6 +124,8 @@ function loadHero()
   movies.innerHTML = h.movies.map(m => `<li>${m}</li>`).join("");
   series.innerHTML = h.series.map(s => `<li>${s}</li>`).join("");
   relations.innerHTML = h.relations.map(r => `<li>${r}</li>`).join("");
+  const currentSymbol = cryptoSelect.value.replace("USDT", ""); 
+  document.querySelector("#btcAmount").previousElementSibling.innerHTML = `<strong>${currentSymbol}:</strong>`;
 
   btcAmount.textContent = h.btc;
   btcValue.textContent = "$" + (h.btc * btcPrice).toFixed(2);
@@ -164,15 +166,6 @@ document.addEventListener("keydown", e => {
     index = (index - 1 + heroes.length) % heroes.length;
     loadHero();
   }
-function changeThemeColor() {
-  const colors = ["#1f6feb", "#b91c1c", "#22c55e", "#a855f7", 
-    "#facc15"];
-  const random = colors[Math.floor(Math.random() * colors.length)];
-
-  document.body.style.background =
-    `radial-gradient(circle at top, ${random}, #0b0d1c)`;
-}
-
   if (key === "b") {
     loadBTC();
   }
@@ -181,7 +174,14 @@ function changeThemeColor() {
     changeThemeColor();
   }
 });
+function changeThemeColor() {
+  const colors = ["#1f6feb", "#b91c1c", "#22c55e", "#a855f7", 
+    "#facc15"];
+  const random = colors[Math.floor(Math.random() * colors.length)];
 
+  document.body.style.background =
+    `radial-gradient(circle at top, ${random}, #0b0d1c)`;
+}
 // CLICK – FIGURINĂ
 document.addEventListener("click", e => {
   // NU declanșa când dai click pe butoane sau meniu
@@ -199,6 +199,80 @@ document.addEventListener("click", e => {
 
   setTimeout(() => img.remove(), 1200);
 });
-
-
 loadBTC();
+const BINANCE_API = "https://api.binance.com/api/v3/ticker/price";
+
+const cryptoSelect = document.getElementById("cryptoSelect");
+const cryptoPriceEl = document.getElementById("cryptoPrice");
+const refreshBtn = document.getElementById("refreshPrice");
+setInterval(() => {
+  fetchCryptoPrice(cryptoSelect.value);
+}, 10000);
+/* ======================
+   LOGGING HELPER
+====================== */
+function logStage(stage, message, type = "info") {
+  const prefix = `[BINANCE][${stage}]`;
+  if (type === "error") {
+    console.error(prefix, message);
+  } else {
+    console.log(prefix, message);
+  }
+}
+
+/* ======================
+   FETCH PRICE
+====================== */
+async function fetchCryptoPrice(symbol) {
+  logStage("INIT", `Fetching price for ${symbol}`);
+
+  try {
+    logStage("REQUEST", "Sending request to Binance API");
+
+    const response = await fetch(`${BINANCE_API}?symbol=${symbol}`);
+
+    if (!response.ok) {
+      throw new Error(`HTTP status ${response.status}`);
+    }
+
+    logStage("RESPONSE", "Response received");
+
+    const data = await response.json();
+
+    if (!data.price) {
+      throw new Error("Invalid API response format");
+    }
+
+    const price = parseFloat(data.price);
+    cryptoPriceEl.textContent = price.toFixed(2);
+    if (symbol === "BTCUSDT") {
+      document.getElementById("btcPrice").textContent = "$" + price.toFixed(2);
+    }
+    btcPrice = price;
+    loadHero();
+    logStage("SUCCESS", `${symbol} price updated: ${price} USD`);
+
+  } catch (error) {
+    cryptoPriceEl.textContent = "--";
+    logStage("ERROR", error.message, "error");
+  }
+}
+
+/* ======================
+   EVENTS
+====================== */
+refreshBtn.addEventListener("click", () => {
+  logStage("UI", "Refresh button clicked");
+  fetchCryptoPrice(cryptoSelect.value);
+});
+
+cryptoSelect.addEventListener("change", () => {
+  logStage("UI", `Symbol changed to ${cryptoSelect.value}`);
+  fetchCryptoPrice(cryptoSelect.value);
+});
+
+/* ======================
+   INIT
+====================== */
+logStage("APP", "Binance module initialized");
+fetchCryptoPrice(cryptoSelect.value);
