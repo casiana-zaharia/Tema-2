@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <title>Marvel Crypto Profiles</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- BTC LIVE -->
+<div class="btc-box">
+  <div class="btc-title">Bitcoin (BTC)</div>
+  <div id="btcPrice">$---</div>
+</div>
+
+<!-- TOGGLE CONTROLS -->
+<button class="toggle-controls">🎮</button>
+
+<!-- CONTROLS PANEL -->
+<div class="controls-panel" id="controls">
+  <h3>🎮 Controale</h3>
+  <ul>
+    <li>🖱️ Click – figurina erou</li>
+    <li>➡️ N – următor personaj</li>
+    <li>⬅️ P – personaj anterior</li>
+    <li>₿ B – Refresh BTC</li>
+    <li>🎨 C – schimbare temă</li>
+  </ul>
+</div>
+
+  <!-- MAIN CARD -->
+  <div class="card">
+    <div class="image-area">
+      <img id="heroImage" />
+    </div>
+
+    <div class="info">
+      <h1 id="heroName"></h1>
+      <p id="heroDesc"></p>
+
+      <h2>🎬 Filme</h2>
+      <ul id="movies"></ul>
+
+      <h2>📺 Seriale</h2>
+      <ul id="series"></ul>
+
+      <h2>🤝 Relații</h2>
+      <ul id="relations"></ul>
+    </div>
+
+    <!-- BINANCE PRICE MODULE -->
+    <section class="binance-card" id="binanceModule">
+      <div class="binance-header">
+        <h3>📊 Live Crypto Price</h3>
+        <select id="cryptoSelect">
+          <option value="BTCUSDT">BTC / USDT</option>
+          <option value="ETHUSDT">ETH / USDT</option>
+          <option value="BNBUSDT">BNB / USDT</option>
+          <option value="SOLUSDT">SOL / USDT</option>
+        </select>
+      </div>
+
+    <div class="binance-price">
+      <span id="cryptoPrice">--</span>
+       <span id="priceTrend">●</span>
+      <small>USD</small>
+    </div>
+    <button id="refreshPrice">🔄 Refresh</button>
+  </section>
+
+  <!-- PORTOFOLIU CRYPTO -->
+    <div class="wallet">
+      <h2>💰 Portofoliu Crypto</h2>
+      <p><strong>BTC:</strong> <span id="btcAmount"></span></p>
+      <p><strong>Valoare USDT:</strong></p>
+      <p class="usd" id="btcValue"></p>
+      <button id="nextBtn">➡️ Următor personaj</button>
+    </div>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>

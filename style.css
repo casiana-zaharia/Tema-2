@@ -1,0 +1,212 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1b1e3c, #0b0d1c);
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* BTC BOX */
+.btc-box {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #f7931a, #ffae42);
+  padding: 14px 18px;
+  border-radius: 16px;
+  color: #000;
+  font-weight: bold;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+}
+
+.btc-title {
+  font-size: 12px;
+}
+
+/* TOGGLE */
+.toggle-controls {
+  position: fixed;
+  top: 90px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  background: #ff9f1c;
+  z-index: 10;
+}
+
+/* CONTROLS */
+.controls-panel {
+  position: fixed;
+  top: 150px;
+  right: 30px;
+  width: 240px;
+  background: rgba(20, 22, 40, 0.85);
+  backdrop-filter: blur(14px);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  transition: 0.4s;
+}
+
+.controls-panel.hidden {
+  transform: translateX(300px);
+  opacity: 0;
+}
+
+.controls-panel ul {
+  list-style: none;
+  padding: 0;
+}
+
+.controls-panel li {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+/* MAIN CARD */
+.card {
+  display: grid;
+  grid-template-columns: 220px 1fr 240px 240px;;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 140px auto;
+  padding: 30px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 30px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+}
+
+.image-area img {
+  width: 100%;
+  border-radius: 30px;
+}
+
+.info h1 {
+  margin-top: 0;
+}
+
+.info ul {
+  padding-left: 18px;
+}
+
+.wallet {
+  background: rgba(255,255,255,0.06);
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.wallet .usd {
+  color: #00ff99;
+  font-size: 20px;
+}
+
+.wallet button {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #000;
+  font-weight: bold;
+}
+
+.click-hero {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+
+  animation: pop 1.2s ease forwards;
+}
+
+@keyframes pop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 0;
+  }
+}
+
+.binance-card {
+  background: linear-gradient(145deg, #111827, #020617);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 0;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+  display: grid;
+  gap: 14px;
+  width: 260px;
+  min-height: 180px;
+}
+
+.binance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.binance-header h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #e5e7eb;
+}
+
+.binance-header select {
+  background: #1f2937;
+  color: #e5e7eb;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.binance-price {
+  font-size: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: 'Courier New', Courier, monospace; 
+  justify-content: center;
+}
+
+.binance-price small {
+  color: #9ca3af;
+}
+
+#refreshPrice {
+  background: #facc15;
+  color: #020617;
+  border: 2px;
+  border-radius: 8px;
+  padding: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  justify-self: center; 
+  width: 200px; 
+  transition: transform 0.2s;
+}
+
+#refreshPrice:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
