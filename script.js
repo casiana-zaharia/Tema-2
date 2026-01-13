@@ -208,7 +208,7 @@ const refreshBtn = document.getElementById("refreshPrice");
 setInterval(() => {
   fetchCryptoPrice(cryptoSelect.value);
 }, 10000);
-/* ======================
+/* ===================
    LOGGING HELPER
 ====================== */
 function logStage(stage, message, type = "info") {
